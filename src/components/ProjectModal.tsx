@@ -2,6 +2,8 @@ import { useState } from "react";
 import { X, MapPin, Bed, Bath, Maximize, ArrowRight, ChevronLeft, ChevronRight, Plane, Building2, Waves, Compass, Share2, Link, Check, GraduationCap } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
+import { Link as RouterLink } from "react-router-dom";
+import { hasExplorer } from "@/data/explorers";
 
 export interface NearbyInfo {
   distanceLisbon: string;
@@ -87,7 +89,7 @@ const ProjectMap = ({ lat, lng, title }: { lat: number; lng: number; title: stri
 
 const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <>
@@ -124,7 +126,27 @@ const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                 <span className="text-sm">{project.location}</span>
               </div>
             </div>
+            {hasExplorer(project.id) && (
+              <RouterLink
+                to={`/explorar/${project.id}`}
+                className="absolute bottom-6 right-6 hidden md:inline-flex items-center gap-3 px-5 py-3 bg-gold text-dark-deep text-[11px] tracking-[0.25em] uppercase hover:bg-gold-light transition-colors"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-dark-deep/60 animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-dark-deep" />
+                </span>
+                {lang === "pt" ? "Visita interativa" : "Interactive tour"}
+              </RouterLink>
+            )}
           </div>
+          {hasExplorer(project.id) && (
+            <RouterLink
+              to={`/explorar/${project.id}`}
+              className="md:hidden flex items-center justify-center gap-3 px-5 py-4 bg-gold text-dark-deep text-[11px] tracking-[0.25em] uppercase"
+            >
+              {lang === "pt" ? "Visita interativa" : "Interactive tour"} <ArrowRight size={14} />
+            </RouterLink>
+          )}
 
           {/* Content */}
           <div className="p-6 md:p-10">
