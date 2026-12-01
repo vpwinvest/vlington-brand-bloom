@@ -79,6 +79,8 @@ import twentyFour1 from "@/assets/twenty-four-1.png";
 import villaLumen1 from "@/assets/villa-lumen-1.png";
 import ProjectModal, { type Project } from "./ProjectModal";
 import { Helmet } from "react-helmet-async";
+import { Link as RouterLink } from "react-router-dom";
+import { hasExplorer } from "@/data/explorers";
 import { buildItemListSchema } from "@/lib/seo-schemas";
 
 const projectTranslations: Record<string, { type: string; description: string; status: string; features: string[]; activities: string[] }> = {
@@ -428,6 +430,19 @@ const ProjectsSection = () => {
               </span>
             </div>
             <div className="absolute inset-0 border border-gold/0 group-hover:border-gold/30 transition-all duration-500" />
+            {hasExplorer(featuredProject.id) && (
+              <RouterLink
+                to={`/explorar/${featuredProject.id}`}
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3 py-2 bg-dark-deep/60 backdrop-blur border border-gold/40 text-gold text-[10px] tracking-[0.25em] uppercase hover:bg-gold hover:text-dark-deep transition-colors"
+              >
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-gold animate-ping" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
+                </span>
+                {lang === "pt" ? "Visita interativa" : "Interactive tour"}
+              </RouterLink>
+            )}
           </div>
 
           {/* Other Projects */}
@@ -462,6 +477,19 @@ const ProjectsSection = () => {
                   </span>
                 </div>
                 <div className="absolute inset-0 border border-gold/0 group-hover:border-gold/40 transition-all duration-500" />
+                {hasExplorer(project.id) && (
+                  <RouterLink
+                    to={`/explorar/${project.id}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3 py-2 bg-dark-deep/60 backdrop-blur border border-gold/40 text-gold text-[10px] tracking-[0.25em] uppercase hover:bg-gold hover:text-dark-deep transition-colors"
+                  >
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-gold animate-ping" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold" />
+                    </span>
+                    {lang === "pt" ? "Visita interativa" : "Interactive tour"}
+                  </RouterLink>
+                )}
               </div>
             ))}
           </div>

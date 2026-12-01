@@ -16,6 +16,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
 import TermsConditions from "./pages/TermsConditions.tsx";
 import Careers from "./pages/Careers.tsx";
 import FAQ from "./pages/FAQ.tsx";
+import Explore from "./pages/Explore.tsx";
 
 import NotFound from "./pages/NotFound.tsx";
 
@@ -39,6 +40,7 @@ const App = () => (
             <Route path="/invest" element={<InvestPortugal />} />
             <Route path="/carreiras" element={<Careers />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/explorar/:projectId" element={<Explore />} />
             <Route path="/politica-privacidade" element={<PrivacyPolicy />} />
             <Route path="/termos-condicoes" element={<TermsConditions />} />
             
