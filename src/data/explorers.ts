@@ -15,6 +15,12 @@ import velaris12 from "@/assets/velaris-12.png";
 import velaris13 from "@/assets/velaris-13.png";
 import velaris14 from "@/assets/velaris-14.png";
 import velaris15 from "@/assets/velaris-15.png";
+import velarisPlanP0 from "@/assets/velaris-plan-p0.webp";
+import velarisPlanP1 from "@/assets/velaris-plan-p1.webp";
+import velarisPlanP2 from "@/assets/velaris-plan-p2.webp";
+import velarisAxoP0 from "@/assets/velaris-axo-p0.webp";
+import velarisAxoP1 from "@/assets/velaris-axo-p1.webp";
+import velarisAxoP2 from "@/assets/velaris-axo-p2.webp";
 import bridgeHouse2 from "@/assets/bridge-house-2.jpg";
 import bridgeHouse9 from "@/assets/bridge-house-9.jpg";
 import bridgeHouse13 from "@/assets/bridge-house-13.jpg";
@@ -44,6 +50,10 @@ export interface ExplorerZone {
   sublabel?: Localized;
   /** Room ids shown in the tour when this zone is chosen (first one opens). */
   rooms: string[];
+  /** Optional floor plan shown when the zone is selected: 3D axonometric + 2D plan. */
+  plan?: { axo: string; flat: string };
+  /** Optional facts for this zone (replace the project facts in the panel). */
+  facts?: { label: Localized; value: Localized }[];
 }
 
 export interface ExplorerProject {
@@ -62,6 +72,19 @@ export interface ExplorerProject {
 }
 
 const L = (pt: string, en: string): Localized => ({ pt, en });
+
+// Velaris · Bloco tipo B/C/D (Apresentação Atalaia, Xpression, p. 20)
+const velarisBlockFacts = [
+  { label: L("Fogos no bloco", "Units in block"), value: L("7", "7") },
+  { label: L("Tipologias", "Types"), value: L("T1 · T2 · T3 · T4", "1 – 4 bed") },
+  { label: L("Área bruta", "Gross area"), value: L("1.036 m²", "1,036 m²") },
+  { label: L("Pisos", "Floors"), value: L("2 + recuado", "2 + setback") },
+];
+const velarisPlans = {
+  p0: { axo: velarisAxoP0, flat: velarisPlanP0 },
+  p1: { axo: velarisAxoP1, flat: velarisPlanP1 },
+  p2: { axo: velarisAxoP2, flat: velarisPlanP2 },
+};
 
 export const explorers: Record<string, ExplorerProject> = {
   "velaris-atalaya": {
@@ -88,8 +111,10 @@ export const explorers: Record<string, ExplorerProject> = {
         shape: "polygon",
         points: "44,18 47,11 60,6.5 96,5 98,9 96,14 93,19 98,20 97,23 46,24 43,21",
         label: L("Bloco B · Piso 2", "Block B · Level 2"),
-        sublabel: L("Último piso · terraços", "Top floor · terraces"),
+        sublabel: L("Piso recuado · grandes terraços", "Setback floor · large terraces"),
         rooms: ["terrace", "living", "kitchen", "suite", "view"],
+        plan: velarisPlans.p2,
+        facts: velarisBlockFacts,
       },
       {
         id: "b-1",
@@ -98,6 +123,8 @@ export const explorers: Record<string, ExplorerProject> = {
         label: L("Bloco B · Piso 1", "Block B · Level 1"),
         sublabel: L("Varandas ajardinadas", "Planted balconies"),
         rooms: ["living", "kitchen", "suite", "terrace", "view"],
+        plan: velarisPlans.p1,
+        facts: velarisBlockFacts,
       },
       {
         id: "b-0",
@@ -106,30 +133,38 @@ export const explorers: Record<string, ExplorerProject> = {
         label: L("Bloco B · Piso 0", "Block B · Level 0"),
         sublabel: L("Acesso à praça", "Plaza level"),
         rooms: ["living", "kitchen", "suite", "garage"],
+        plan: velarisPlans.p0,
+        facts: velarisBlockFacts,
       },
       {
-        id: "a-2",
+        id: "c-2",
         shape: "polygon",
         points: "5,30 7,26 20,23 30,22.5 40,25 36,28 36,34 6,34",
-        label: L("Bloco A · Piso 2", "Block A · Level 2"),
-        sublabel: L("Último piso · terraços", "Top floor · terraces"),
+        label: L("Bloco C · Piso 2", "Block C · Level 2"),
+        sublabel: L("Piso recuado · grandes terraços", "Setback floor · large terraces"),
         rooms: ["terrace", "living", "kitchen", "suite", "view"],
+        plan: velarisPlans.p2,
+        facts: velarisBlockFacts,
       },
       {
-        id: "a-1",
+        id: "c-1",
         shape: "polygon",
         points: "6,34 36,34 47,35.5 47,43 36,46 10,46 12,40",
-        label: L("Bloco A · Piso 1", "Block A · Level 1"),
+        label: L("Bloco C · Piso 1", "Block C · Level 1"),
         sublabel: L("Varandas ajardinadas", "Planted balconies"),
         rooms: ["living", "kitchen", "suite", "terrace", "view"],
+        plan: velarisPlans.p1,
+        facts: velarisBlockFacts,
       },
       {
-        id: "a-0",
+        id: "c-0",
         shape: "polygon",
         points: "10,46 47,46 47,48 36,48 36,57 12,57",
-        label: L("Bloco A · Piso 0", "Block A · Level 0"),
+        label: L("Bloco C · Piso 0", "Block C · Level 0"),
         sublabel: L("Acesso à praça", "Plaza level"),
         rooms: ["living", "kitchen", "suite", "garage"],
+        plan: velarisPlans.p0,
+        facts: velarisBlockFacts,
       },
     ],
     rooms: [

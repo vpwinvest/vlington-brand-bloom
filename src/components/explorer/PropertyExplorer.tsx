@@ -49,6 +49,9 @@ const ui = {
   space: { pt: "Espaço", en: "Space" },
   close: { pt: "Fechar", en: "Close" },
   swipe: { pt: "deslize", en: "swipe" },
+  plan3d: { pt: "Planta 3D", en: "3D plan" },
+  plan2d: { pt: "Planta 2D", en: "2D plan" },
+  planNote: { pt: "Bloco tipo B/C/D · planta indicativa", en: "Typical block B/C/D · indicative plan" },
   price: { pt: "Preço sob consulta", en: "Price on request" },
   disclaimer: {
     pt: "Imagens 3D meramente ilustrativas.",
@@ -71,6 +74,7 @@ const PropertyExplorer = ({ project }: Props) => {
   const [hovered, setHovered] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [roomIndex, setRoomIndex] = useState(0);
+  const [planMode, setPlanMode] = useState<"axo" | "flat">("axo");
   const touchX = useRef<number | null>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
@@ -105,11 +109,13 @@ const PropertyExplorer = ({ project }: Props) => {
 
   // Preload the selected zone's renders so the tour opens instantly.
   useEffect(() => {
-    tourRooms.forEach((r) => {
+    const srcs = tourRooms.map((r) => r.image);
+    if (selected?.plan) srcs.push(selected.plan.axo, selected.plan.flat);
+    srcs.forEach((src) => {
       const img = new Image();
-      img.src = r.image;
+      img.src = src;
     });
-  }, [tourRooms]);
+  }, [tourRooms, selected]);
 
   const selectZone = (zone: ExplorerZone) => {
     const el = scrollerRef.current;
@@ -118,6 +124,7 @@ const PropertyExplorer = ({ project }: Props) => {
       el.scrollTo({ left: (cx / 100) * el.scrollWidth - el.clientWidth / 2, behavior: "smooth" });
     }
     setSelectedId(zone.id);
+    setPlanMode("axo");
     setHovered(null);
     setStage("focus");
   };
@@ -276,7 +283,7 @@ const PropertyExplorer = ({ project }: Props) => {
               height="100"
               fill="black"
               mask="url(#vx-spot)"
-              style={{ opacity: stage === "focus" ? 0.55 : 0, transition: "opacity 1s ease" }}
+              style={{ opacity: stage === "focus" ? (selected?.plan ? 0.8 : 0.55) : 0, transition: "opacity 1s ease" }}
             />
 
             {project.zones
@@ -492,6 +499,60 @@ const PropertyExplorer = ({ project }: Props) => {
         )}
       </div>
 
+      {/* ───────────── Floor plan viewer ───────────── */}
+      {selected?.plan && (
+        <div
+          className="absolute z-10 flex flex-col items-center justify-center inset-x-0 top-16 bottom-[62vh] px-4 md:top-24 md:bottom-10 md:left-0 md:right-[420px] md:px-12"
+          style={{
+            opacity: stage === "focus" ? 1 : 0,
+            transform: stage === "focus" ? "translateY(0) scale(1)" : "translateY(24px) scale(.96)",
+            transition: `opacity .8s ease ${stage === "focus" ? ".9s" : "0s"}, transform 1s ${EASE} ${stage === "focus" ? ".9s" : "0s"}`,
+            pointerEvents: stage === "focus" ? "auto" : "none",
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => openTour(0)}
+            className="group relative flex h-full max-h-[620px] w-full max-w-[980px] items-center justify-center overflow-hidden rounded-sm bg-[#f2eee7] shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)]"
+            aria-label={tr(ui.enter)}
+          >
+            {(["axo", "flat"] as const).map((mode) => (
+              <img
+                key={mode}
+                src={mode === "axo" ? selected.plan!.axo : selected.plan!.flat}
+                alt={`${tr(selected.label)} — ${tr(mode === "axo" ? ui.plan3d : ui.plan2d)}`}
+                className="absolute inset-0 m-auto h-full w-full object-contain p-4 mix-blend-multiply transition-all duration-700 md:p-10"
+                style={{
+                  opacity: planMode === mode ? 1 : 0,
+                  transform: planMode === mode ? "scale(1)" : "scale(.97)",
+                }}
+                draggable={false}
+              />
+            ))}
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 bg-dark-deep/85 px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              {tr(ui.enter)} <ArrowRight size={12} />
+            </span>
+          </button>
+          <div className="mt-3 flex w-full max-w-[980px] items-center justify-between gap-3">
+            <div className="inline-flex border border-white/20 bg-dark-deep/60 p-1 backdrop-blur">
+              {(["axo", "flat"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setPlanMode(mode)}
+                  className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] transition-colors md:px-4 ${
+                    planMode === mode ? "bg-gold text-dark-deep" : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  {tr(mode === "axo" ? ui.plan3d : ui.plan2d)}
+                </button>
+              ))}
+            </div>
+            <p className="hidden text-[10px] uppercase tracking-[0.25em] text-white/45 sm:block">{tr(ui.planNote)}</p>
+          </div>
+        </div>
+      )}
+
       {/* ───────────── Selection panel ───────────── */}
       <aside
         className="absolute z-20 flex flex-col overflow-y-auto border-white/10 bg-dark-deep/80 backdrop-blur-xl inset-x-0 bottom-0 max-h-[62vh] border-t md:inset-x-auto md:right-0 md:top-0 md:bottom-0 md:max-h-none md:w-[420px] md:border-l md:border-t-0"
@@ -520,7 +581,7 @@ const PropertyExplorer = ({ project }: Props) => {
             <div className="my-6 h-px w-12 bg-gold/50" />
 
             <dl className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10">
-              {project.facts.map((f) => (
+              {(selected.facts ?? project.facts).map((f) => (
                 <div key={f.label.pt} className="bg-dark-deep/90 p-4">
                   <dt className="text-[10px] uppercase tracking-[0.25em] text-white/45">{tr(f.label)}</dt>
                   <dd className="mt-1 font-heading text-lg font-light">{tr(f.value)}</dd>
