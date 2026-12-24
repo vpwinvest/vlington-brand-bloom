@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, UserRound } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import logoNavbar from "@/assets/logo-navbar.png";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -169,6 +169,9 @@ const Navbar = () => {
           </a>
 
           <LanguageSwitcher />
+          <a href="/area" aria-label={lang === "pt" ? "Área de utilizador" : "Login"} title={lang === "pt" ? "Área de utilizador" : "Login"} className="text-primary-foreground/80 hover:text-gold transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">
+            <UserRound size={18} aria-hidden="true" />
+          </a>
         </div>
 
         <div className="flex items-center gap-4 md:hidden">
@@ -235,6 +238,10 @@ const Navbar = () => {
             className="block py-3 text-sm tracking-widest uppercase text-primary-foreground/80 hover:text-gold focus:outline-none focus-visible:outline-none focus-visible:text-gold focus-visible:bg-gold/10 transition-colors border-b border-primary-foreground/10"
           >
             {links[3].label}
+          </a>
+          <a href="/area" className="flex items-center gap-2 py-3 text-sm tracking-widest uppercase text-gold focus:outline-none focus-visible:bg-gold/10">
+            <UserRound size={16} aria-hidden="true" />
+            {lang === "pt" ? "Área de utilizador" : "Login"}
           </a>
         </div>
       )}

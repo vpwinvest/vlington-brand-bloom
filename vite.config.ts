@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  optimizeDeps: { exclude: ["@electric-sql/pglite"] },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
