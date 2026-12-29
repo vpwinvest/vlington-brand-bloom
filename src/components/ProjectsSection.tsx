@@ -2,7 +2,16 @@ import { useState, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 
 import { useLanguage } from "@/contexts/LanguageContext";
-import property1 from "@/assets/property-1.jpg";
+import serenaAerial1 from "@/assets/villa-serena-aerial-1.jpg.asset.json";
+import serenaAerial2 from "@/assets/villa-serena-aerial-2.jpg.asset.json";
+import serenaCam2 from "@/assets/villa-serena-cam-02.webp.asset.json";
+import serenaCam3 from "@/assets/villa-serena-cam-03.webp.asset.json";
+import serenaCam4 from "@/assets/villa-serena-cam-04.webp.asset.json";
+import serenaCam6 from "@/assets/villa-serena-cam-06.webp.asset.json";
+import serenaCam7 from "@/assets/villa-serena-cam-07.webp.asset.json";
+import serenaCam8 from "@/assets/villa-serena-cam-08.webp.asset.json";
+import serenaCam9 from "@/assets/villa-serena-cam-09.webp.asset.json";
+import serenaCam10 from "@/assets/villa-serena-cam-10.webp.asset.json";
 import camacha7 from "@/assets/camacha-7.png.asset.json";
 import camacha8 from "@/assets/camacha-8.png.asset.json";
 import camacha9 from "@/assets/camacha-9.png.asset.json";
@@ -87,7 +96,7 @@ const projectTranslations: Record<string, { type: string; description: string; s
   "bridge-house": {
     type: "Featured Project",
     description: "Located in the prestigious Quinta de Fez in Turcifal — offering tennis courts and the famous Campo Real golf course — Bridge House is a contemporary architecture villa with a private 1,100 m² plot. The project stands out for its bridge design entrance and exceptional privacy. This villa features underfloor heating, fireplace, heated pool, barbecue area, laundry, porch, indoor garden and an outdoor garden designed to provide a truly unique environment.",
-    status: "Under Construction — Completion 2026",
+    status: "Sold",
     features: ["Private 1,100 m² plot", "Heated pool", "Underfloor heating", "Fireplace", "Designer garage", "Indoor garden", "Tennis & golf courts (Quinta de Fez)", "Premium finishes"],
     activities: ["Campo Real Golf Resort", "Tennis courts (Quinta de Fez)", "Hiking trails", "Wine tourism in the region"],
   },
@@ -108,14 +117,14 @@ const projectTranslations: Record<string, { type: string; description: string; s
   "abyss-house": {
     type: "Single-Family Home",
     description: "A 4-bedroom single-family home set into the hillside of Torres Vedras, with a unique and privileged view over the city. The contemporary architecture dialogues with the natural topography of the terrain, distributed over 3 floors that maximise panoramic views. Generous spaces flow between interior and exterior through ample terraces and landscaped gardens.",
-    status: "In Design",
+    status: "Sold",
     features: ["694 m² plot", "3 floors with city views", "Garage for 3 vehicles", "Terraces & porches (270 m²)", "Open-plan kitchen", "Suite with walk-in closet", "Landscaped garden", "Concrete & natural stone finishes"],
     activities: ["Torres Vedras municipal market", "Torres Vedras Castle", "Hiking trails", "Local festivals"],
   },
   "mont-house": {
     type: "Single-Family Home",
     description: "Contemporary architecture single-family home in Lamas, Cadaval, with panoramic views of Serra de Montejunto. Set in the heart of nature with all amenities nearby, it stands out for its calm mornings, fresh air and nature all around — true luxury in the countryside. The project combines white volumes with slatted wood cladding and natural stone, creating a sophisticated architectural language. Large glass surfaces ensure a fluid relationship between interior and exterior, with a water feature at the main entrance.",
-    status: "In Design",
+    status: "Sold",
     features: ["500 m² plot", "Contemporary architecture", "Slatted wood cladding", "Natural stone", "Large glass surfaces", "Water feature", "2 floors", "Integrated garage"],
     activities: ["Serra de Montejunto (Protected Landscape)", "Hiking & mountain biking", "Wine tourism & vineyard estates", "Paragliding on the Serra"],
   },
@@ -155,7 +164,7 @@ const getProjectData = (lang: string) => {
       bedrooms: "4",
       bathrooms: "5",
       area: "350 m²",
-      status: lang === "en" ? projectTranslations["bridge-house"].status : "Em Construção — Conclusão 2026",
+      status: lang === "en" ? projectTranslations["bridge-house"].status : "Vendido",
     },
     gallery: [bridgeHouse20, bridgeHouse21, bridgeHouse22, bridgeHouse23, bridgeHouse24, bridgeHouse25, bridgeHouse26],
     features: lang === "en" ? projectTranslations["bridge-house"].features : [
@@ -216,13 +225,14 @@ const getProjectData = (lang: string) => {
     },
     {
       id: "abyss-house",
+      sold: true,
       image: abyssHouse12,
       title: "Abyss House",
       location: "Torres Vedras, Portugal",
       type: lang === "en" ? projectTranslations["abyss-house"].type : "Habitação Unifamiliar",
       coordinates: { lat: 39.089989, lng: -9.266865 },
       description: lang === "en" ? projectTranslations["abyss-house"].description : "Uma habitação unifamiliar T4 integrada na encosta de Torres Vedras, com uma vista única e privilegiada sobre a cidade. A arquitetura contemporânea dialoga com a topografia natural do terreno, distribuída por 3 pisos que maximizam as vistas panorâmicas. Espaços generosos fluem entre interior e exterior através de amplos terraços e jardins paisagísticos.",
-      details: { bedrooms: "4", bathrooms: "3", area: "311 m²", status: lang === "en" ? projectTranslations["abyss-house"].status : "Em Projeto" },
+      details: { bedrooms: "4", bathrooms: "3", area: "311 m²", status: lang === "en" ? projectTranslations["abyss-house"].status : "Vendido" },
       gallery: [abyssExterior1, abyssExterior2, abyssHouse16, abyssHouse12, abyssHouse13, abyssHouse14, abyssHouse15, abyssRooftop, abyssBathroom],
       features: lang === "en" ? projectTranslations["abyss-house"].features : ["Lote de 694 m²", "3 pisos com vista sobre a cidade", "Garagem para 3 viaturas", "Terraços e alpendres (270 m²)", "Cozinha open space", "Suite com closet", "Jardim paisagístico", "Acabamentos em betão e pedra natural"],
       nearby: {
@@ -236,13 +246,14 @@ const getProjectData = (lang: string) => {
     },
     {
       id: "mont-house",
+      sold: true,
       image: montHouse2,
       title: "Mont House",
       location: "Lamas, Cadaval",
       type: lang === "en" ? projectTranslations["mont-house"].type : "Habitação Unifamiliar",
       coordinates: { lat: 39.211955, lng: -9.071823 },
       description: lang === "en" ? projectTranslations["mont-house"].description : "Habitação unifamiliar de arquitetura contemporânea em Lamas, Cadaval, com vista panorâmica para a Serra de Montejunto. Inserida no centro da natureza com todos os serviços na proximidade, destaca-se pelas manhãs calmas, ar puro e natureza em toda a envolvente — um verdadeiro luxo no campo. O projeto combina volumes brancos com revestimento em madeira ripada e pedra natural, criando uma linguagem arquitetónica sofisticada. Amplas superfícies envidraçadas garantem uma relação fluida entre o interior e o exterior, com espelho de água na entrada principal.",
-      details: { bedrooms: "4", bathrooms: "3", area: "500 m²", status: lang === "en" ? projectTranslations["mont-house"].status : "Em Projeto" },
+      details: { bedrooms: "4", bathrooms: "3", area: "500 m²", status: lang === "en" ? projectTranslations["mont-house"].status : "Vendido" },
       gallery: [montHouse2, montHouse3, montHouse4],
       features: lang === "en" ? projectTranslations["mont-house"].features : ["Lote de 500 m²", "Arquitetura contemporânea", "Revestimento em madeira ripada", "Pedra natural", "Amplos envidraçados", "Espelho de água", "2 pisos", "Garagem integrada"],
       nearby: {
@@ -298,14 +309,14 @@ const getProjectData = (lang: string) => {
     },
     {
       id: "villa-serena",
-      image: property1,
+      image: serenaCam3.url,
       title: "Villa Serena",
       location: "Fonte Grada, Torres Vedras",
       type: lang === "en" ? projectTranslations["villa-serena"].type : "Condomínio Residencial",
       coordinates: { lat: 39.106165, lng: -9.305825 },
       description: lang === "en" ? projectTranslations["villa-serena"].description : "Condomínio residencial de 6 fogos T3 na Urbanização do Pinhal, Fonte Grada. O projeto contempla frações com suite e closet, sala comum, kitchenette e garagem privativa. Os espaços comuns incluem piscina de 50 m², telheiro coberto e sala de condomínio, proporcionando um estilo de vida confortável e funcional.",
       details: { bedrooms: "3", bathrooms: "2", area: "6 Frações T3", status: lang === "en" ? projectTranslations["villa-serena"].status : "Em Projeto" },
-      gallery: [property1],
+      gallery: [serenaAerial1.url, serenaAerial2.url, serenaCam3.url, serenaCam2.url, serenaCam4.url, serenaCam6.url, serenaCam7.url, serenaCam8.url, serenaCam9.url, serenaCam10.url],
       features: lang === "en" ? projectTranslations["villa-serena"].features : ["6 frações T3", "Suite com closet", "Piscina comum (50 m²)", "Garagem privativa (22,80 m²)", "Sala de condomínio", "Telheiro coberto", "Kitchenette", "Arrumos"],
       nearby: {
         distanceLisbon: "~50 km (via A8)",
@@ -341,13 +352,13 @@ const getProjectData = (lang: string) => {
     },
   ];
 
-  const abyss = list.find((p) => p.id === "abyss-house")!;
-  const featuredAbyss: Project = { ...abyss, type: lang === "en" ? "Featured Project" : "Projeto em Destaque" };
+  const serena = list.find((p) => p.id === "villa-serena")!;
+  const featuredSerena: Project = { ...serena, type: lang === "en" ? "Featured Project" : "Projeto em Destaque" };
   const bridgeSold: Project = { ...featured, sold: true, type: lang === "en" ? "Single-Family Home" : "Habitação Unifamiliar" };
   const camacha = list.find((p) => p.id === "camacha")!;
   return {
-    featured: featuredAbyss,
-    list: [camacha, ...list.filter((p) => p.id !== "abyss-house" && p.id !== "camacha"), bridgeSold],
+    featured: featuredSerena,
+    list: [camacha, ...list.filter((p) => p.id !== "villa-serena" && p.id !== "camacha"), bridgeSold],
   };
 };
 const ProjectsSection = () => {

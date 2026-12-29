@@ -7,3 +7,8 @@
 - [x] Convert contact notifications and preserve email audit/event records.
 - [x] Verify and deploy replacement email functions, then remove legacy files from source only.
 - [x] Leave the update ready for review without publishing. Contact submission saved and test entry removed; managed sending is gated until the update finishes and the user publishes, so successful sending remains unverified before cutover.
+
+# Vila Serena e estados de venda
+- [x] Atualizar as dez imagens da Vila Serena e colocá-la em destaque.
+- [x] Marcar Bridge House, Mont House e Abyss House como vendidos em português e inglês.
+- [x] Verificar a galeria, a ordem e os estados no preview em desktop e mobile (PT e EN).
